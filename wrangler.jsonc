@@ -1,0 +1,25 @@
+{
+  // Cloudflare Worker configuration. `npm run setup` fills in the REPLACE_ values.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "planting-backoffice",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "observability": { "enabled": true },
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "planting-backoffice",
+      "database_id": "75b6149a-26bf-4930-81d3-5a77287e9792",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  // Not secret. Secrets (GOOGLE_CLIENT_SECRET, APP_SECRET) are set with `wrangler secret put`.
+  "vars": {
+    "OWNER_EMAIL": "atelierbloss@gmail.com",
+    "BUSINESS_NAME": "Atelier Bloss",
+    "GOOGLE_CLIENT_ID": "273722069989-5096njjf368e3vsug7v73hrm68c0oo3t.apps.googleusercontent.com",
+    "ALLOWED_REDIRECT_HOSTS": "claude.ai,claude.com"
+  }
+}

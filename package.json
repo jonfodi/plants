@@ -1,0 +1,23 @@
+{
+  "name": "planting-backoffice",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Back office for a planting business: clients, Google Drive documents and an MCP connector for Claude.",
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "deploy": "wrangler deploy",
+    "migrate": "wrangler d1 migrations apply planting-backoffice --remote",
+    "dev": "wrangler dev",
+    "logs": "wrangler tail",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "marked": "^18.0.10"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0",
+    "wrangler": "^4.0.0"
+  }
+}
